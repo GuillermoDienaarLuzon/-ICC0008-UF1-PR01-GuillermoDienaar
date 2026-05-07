@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Travel Companion - Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <ion-item fill="outline" class="ion-margin-bottom">
+      <ion-label position="floating">Correo Electrónico</ion-label>
+      <ion-input type="email" [(ngModel)]="email"></ion-input>
+    </ion-item>
+
+    <ion-item fill="outline" class="ion-margin-bottom">
+      <ion-label position="floating">Contraseña</ion-label>
+      <ion-input type="password" [(ngModel)]="pass"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="onLogin()">Ingresar</ion-button>
+    
+    <ion-button expand="block" fill="clear" (click)="goToRegister()">
+      ¿No tienes cuenta? Regístrate
+    </ion-button>
+  </div>
+</ion-content>

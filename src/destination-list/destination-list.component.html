@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Destinos Turísticos</ion-title>
+  </ion-toolbar>
+  </ion-header>
+  
+  <ion-content>
+  <div *ngIf="destinos.length === 0" class="ion-padding ion-text-center">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando destinos desde la API...</p>
+  </div>
+  
+  <ion-list>
+    <ion-item *ngFor="let destino of destinos" (click)="verDetalle(destino.cca3)" button detail="false">
+      
+      <ion-thumbnail slot="start">
+        <img [src]="destino.flags?.png" alt="Bandera" style="border-radius: 4px;" />
+      </ion-thumbnail>
+      
+      <ion-label>
+        <h2 style="font-weight: bold;">{{ destino.name?.common }}</h2>
+        <p>Capital: {{ destino.capital ? destino.capital[0] : 'N/A' }}</p>
+        <p>Región: {{ destino.region }}</p>
+      </ion-label>
+  
+      <ion-buttons slot="end" class="ion-align-self-start">
+        <ion-button (click)="openCamera($event)">
+          <ion-icon slot="icon-only" name="camera-outline" color="primary"></ion-icon>
+        </ion-button>
+        <ion-button (click)="share($event, destino.name?.common)">
+          <ion-icon slot="icon-only" name="share-social-outline" color="primary"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+  </ion-content>
